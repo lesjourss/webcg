@@ -83,7 +83,7 @@ const services = [
       {services.map((svc) => (
         <div class={`svc-card reveal ${svc.delay}`}>
           <div class="svc-icon" set:html={svc.icon} />
-          <h4>{svc.title}</h4>
+          <h3>{svc.title}</h3>
           <p>{svc.description}</p>
           <ul class="svc-list">
             {svc.items.map((item) => (
@@ -100,6 +100,7 @@ const services = [
             target="_blank"
             rel="noopener noreferrer"
             class="svc-cta"
+            aria-label={`Tanya layanan ${svc.title} via WhatsApp`}
           >
             Tanya Layanan Ini &rarr;
           </a>
