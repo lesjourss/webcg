@@ -1,0 +1,82 @@
+---
+const packages = [
+  {
+    name: "Shift Harian (8 Jam)",
+    badge: "",
+    desc: "Ideal untuk keluarga yang bekerja di siang hari atau membutuhkan pendampingan kontrol rumah sakit.",
+    features: [
+      "Pendampingan aktivitas harian & makan",
+      "Bantuan kebersihan diri & mobilitas",
+      "Pengingat jadwal minum obat",
+      "Laporan perkembangan harian ke keluarga",
+      "Caregiver terverifikasi KTP & SKCK"
+    ],
+    featured: false,
+    delay: "reveal-delay-1"
+  },
+  {
+    name: "Live-In (24 Jam)",
+    badge: "Paling Banyak Dipilih",
+    desc: "Caregiver tinggal di rumah atau mendampingi penuh di rumah sakit siang dan malam.",
+    features: [
+      "Siaga penuh 24 jam siang & malam",
+      "Tersedia opsi harian, mingguan, & bulanan",
+      "Pemantauan kondisi & laporan rutin",
+      "Garansi ganti caregiver jika kurang cocok",
+      "Prioritas penempatan area Jabodetabek"
+    ],
+    featured: true,
+    delay: "reveal-delay-2"
+  },
+  {
+    name: "Shift Penuh (12 Jam)",
+    badge: "",
+    desc: "Fleksibel untuk jaga pagi–malam di rumah atau pendampingan khusus rawat inap malam hari.",
+    features: [
+      "Pilihan shift pagi atau shift malam",
+      "Cocok untuk rawat inap RS & pemulihan",
+      "Bantuan ADL (mandi, ganti popok, jalan)",
+      "Koordinasi langsung dengan keluarga",
+      "Caregiver terverifikasi & berpengalaman"
+    ],
+    featured: false,
+    delay: "reveal-delay-3"
+  }
+];
+---
+<section id="paket" style="background: var(--card);">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="svc-eyebrow">Pilihan Durasi</p>
+      <h2 class="section-title">Paket Layanan Fleksibel</h2>
+      <p class="section-subtitle">Sesuaikan durasi pendampingan dengan ritme keluarga Anda. Konsultasikan kondisi pasien untuk mendapatkan estimasi tarif terbaik.</p>
+    </div>
+    <div class="pkg-grid">
+      {packages.map((pkg) => (
+        <div class={`pkg-card reveal ${pkg.delay}${pkg.featured ? ' pkg-featured' : ''}`}>
+          {pkg.badge && <span class="pkg-badge">{pkg.badge}</span>}
+          <h3>{pkg.name}</h3>
+          <p class="pkg-desc">{pkg.desc}</p>
+          <ul class="svc-list pkg-list">
+            {pkg.features.map((feat) => (
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {feat}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={`https://wa.me/6287775292387?text=${encodeURIComponent(`Halo OmahCaregiver, saya ingin tanya tarif dan ketersediaan untuk paket ${pkg.name}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={pkg.featured ? 'btn-primary pkg-btn' : 'btn-outline pkg-btn'}
+          >
+            Tanya Tarif &amp; Jadwal
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

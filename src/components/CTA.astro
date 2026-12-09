@@ -1,0 +1,71 @@
+---
+---
+<section id="konsultasi">
+  <div class="cta-inner">
+    <h2 class="section-title reveal" style="color:#fff;">Siap Memberikan Perawatan Terbaik untuk Orang Terkasih?</h2>
+    <p class="cta-desc reveal">Konsultasi gratis tanpa komitmen. Pilih kebutuhan singkat di bawah atau langsung chat tim kami 24/7.</p>
+
+    <form class="cta-quick-form reveal" id="quickWaForm">
+      <select id="waService" aria-label="Pilih Layanan">
+        <option value="Caregiver Lansia / Homecare">Caregiver Lansia / Homecare</option>
+        <option value="Caregiver Medis (Pasca Operasi)">Caregiver Medis (Pasca Operasi)</option>
+        <option value="Pendamping Rawat Inap RS">Pendamping Rawat Inap RS</option>
+        <option value="Fisioterapi Rumah">Fisioterapi Rumah</option>
+        <option value="Injeksi Nutrisi">Injeksi Nutrisi</option>
+        <option value="Teman Bicara (Demensia)">Teman Bicara (Demensia)</option>
+      </select>
+      <select id="waArea" aria-label="Pilih Area Jabodetabek">
+        <option value="Jakarta Selatan">Jakarta Selatan</option>
+        <option value="Jakarta Timur">Jakarta Timur</option>
+        <option value="Jakarta Barat">Jakarta Barat</option>
+        <option value="Jakarta Pusat / Utara">Jakarta Pusat / Utara</option>
+        <option value="Tangerang & Tangsel">Tangerang &amp; Tangsel</option>
+        <option value="Bekasi">Bekasi</option>
+        <option value="Bogor & Depok">Bogor &amp; Depok</option>
+      </select>
+      <select id="waDuration" aria-label="Pilih Durasi">
+        <option value="Shift 8 Jam">Shift 8 Jam</option>
+        <option value="Shift 12 Jam">Shift 12 Jam</option>
+        <option value="24 Jam (Live-In)">24 Jam (Live-In)</option>
+        <option value="Visit / Per Tindakan">Visit / Per Tindakan</option>
+      </select>
+      <button type="submit" class="btn-white">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.1rem;height:1.1rem;">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3-8.63 2 2 0 0 1 1.998-2.18h3a2 2 0 0 1 2 1.72c.127.96.36 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Konsultasi via WhatsApp
+      </button>
+    </form>
+
+    <div class="cta-direct-link reveal">
+      Atau hubungi langsung: <a href="https://wa.me/6287775292387?text=Halo%20OmahCaregiver,%20saya%20ingin%20konsultasi%20layanan%20caregiver." target="_blank" rel="noopener noreferrer">0877-7529-2387</a>
+    </div>
+
+    <div class="cta-checks reveal">
+      <div class="cta-check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Respon cepat dalam &lt;15 menit
+      </div>
+      <div class="cta-check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Garansi ganti caregiver
+      </div>
+      <div class="cta-check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Caregiver terverifikasi
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const quickForm = document.getElementById('quickWaForm') as HTMLFormElement | null;
+  quickForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const service = (document.getElementById('waService') as HTMLSelectElement)?.value || '';
+    const area = (document.getElementById('waArea') as HTMLSelectElement)?.value || '';
+    const duration = (document.getElementById('waDuration') as HTMLSelectElement)?.value || '';
+    const msg = `Halo OmahCaregiver, saya ingin konsultasi kebutuhan:\n• Layanan: ${service}\n• Area: ${area}\n• Durasi: ${duration}\nMohon info ketersediaan dan estimasi biayanya.`;
+    window.open(`https://wa.me/6287775292387?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+</script>

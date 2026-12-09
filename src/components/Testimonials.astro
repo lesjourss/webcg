@@ -1,0 +1,115 @@
+---
+---
+<section id="testimoni">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Kata Mereka</h2>
+      <p class="section-subtitle">Kepercayaan keluarga adalah penghargaan terbesar kami</p>
+    </div>
+    <div class="testimonial-wrap reveal">
+      <div class="testi-slider" id="testiSlider"></div>
+      <div class="testi-controls">
+        <button class="testi-btn" id="prevBtn" aria-label="Sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="testi-btn" id="nextBtn" aria-label="Berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const testimonials = [
+    {
+      name: "Siti Rahmawati",
+      role: "Anak dari Ibu Maryam (72 tahun)",
+      meta: "Homecare Lansia 24 Jam • Jakarta Selatan",
+      content: "Saya sangat berterima kasih kepada tim caregiver yang merawat ibu saya. Mereka tidak hanya profesional, tapi juga sangat sabar dan penyayang. Ibu saya sekarang lebih ceria dan saya bisa bekerja dengan tenang.",
+      image: "https://images.unsplash.com/photo-1616286608358-0e1b143f7d2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
+    },
+    {
+      name: "Budi Santoso",
+      role: "Suami dari Ny. Rita (pasca operasi)",
+      meta: "Caregiver Medis • Tangerang",
+      content: "Caregiver yang ditugaskan sangat membantu selama masa pemulihan istri saya. Mereka datang tepat waktu, teliti dalam memberikan perawatan, dan selalu update kondisi istri saya. Highly recommended!",
+      image: "https://images.unsplash.com/photo-1626668011687-8a114cf5a34c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
+    },
+    {
+      name: "Dewi Lestari",
+      role: "Anak dari Bapak Hadi (75 tahun)",
+      meta: "Teman Bicara & Harian • Bekasi",
+      content: "Bapak saya yang tinggal sendiri sekarang punya teman yang bisa diajak ngobrol setiap hari. Caregivernya sangat ramah dan sabar. Terima kasih sudah menjaga bapak seperti keluarga sendiri.",
+      image: "https://images.unsplash.com/photo-1758686253896-e6c76b6f7aa1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
+    }
+  ];
+
+  let current = 0;
+  const slider = document.getElementById('testiSlider');
+  const dotsContainer = document.getElementById('testiDots');
+
+  function buildCard(t: typeof testimonials[0]) {
+    return `
+      <div class="testimonial-card">
+        <img class="testi-img" src="${t.image}" alt="${t.name}" loading="lazy" />
+        <div class="testi-content">
+          <div class="testi-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"${t.content}"</p>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-role">${t.role}</div>
+          <div class="testi-meta">${t.meta}</div>
+        </div>
+      </div>`;
+  }
+
+  function buildDots() {
+    if (!dotsContainer) return;
+    dotsContainer.innerHTML = '';
+    testimonials.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'dot' + (i === current ? ' active' : '');
+      btn.setAttribute('aria-label', `Testimoni ${i + 1}`);
+      btn.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(btn);
+    });
+  }
+
+  function goTo(index: number, dir = 1) {
+    if (!slider) return;
+    const oldCard = slider.querySelector('.testimonial-card') as HTMLElement;
+
+    if (oldCard) {
+      oldCard.style.transition = 'opacity 0.3s, transform 0.3s';
+      oldCard.style.opacity = '0';
+      oldCard.style.transform = `translateX(${dir > 0 ? '-40px' : '40px'})`;
+      setTimeout(() => { oldCard.remove(); }, 300);
+    }
+
+    current = (index + testimonials.length) % testimonials.length;
+
+    setTimeout(() => {
+      slider.insertAdjacentHTML('beforeend', buildCard(testimonials[current]));
+      const newCard = slider.querySelector('.testimonial-card') as HTMLElement;
+      if (newCard) {
+        newCard.style.opacity = '0';
+        newCard.style.transform = `translateX(${dir > 0 ? '40px' : '-40px'})`;
+        requestAnimationFrame(() => {
+          newCard.style.transition = 'opacity 0.4s, transform 0.4s';
+          newCard.style.opacity = '1';
+          newCard.style.transform = 'translateX(0)';
+        });
+      }
+      buildDots();
+    }, oldCard ? 200 : 0);
+  }
+
+  if (slider) {
+    slider.insertAdjacentHTML('beforeend', buildCard(testimonials[current]));
+    buildDots();
+
+    document.getElementById('prevBtn')?.addEventListener('click', () => goTo(current - 1, -1));
+    document.getElementById('nextBtn')?.addEventListener('click', () => goTo(current + 1, 1));
+  }
+</script>

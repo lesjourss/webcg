@@ -1,0 +1,46 @@
+---
+export const faqs = [
+  {
+    q: "Bagaimana jika orang tua atau keluarga merasa kurang cocok dengan caregiver?",
+    a: "Kenyamanan pasien adalah prioritas kami. Jika dirasa kurang cocok, Anda berhak mengajukan penggantian caregiver dan tim kami akan mencarikan kandidat pengganti yang lebih sesuai tanpa proses yang berbelit."
+  },
+  {
+    q: "Bagaimana cara OmahCaregiver memverifikasi keamanan dan kompetensi caregiver?",
+    a: "Setiap caregiver melewati proses seleksi ketat meliputi verifikasi identitas (KTP), SKCK, surat keterangan sehat, wawancara mendalam, serta pembekalan keterampilan perawatan dasar lansia dan pasien."
+  },
+  {
+    q: "Berapa lama prosesnya sampai caregiver bisa mulai bertugas?",
+    a: "Tim kami merespons konsultasi dalam waktu kurang dari 15 menit. Setelah kebutuhan pasien dan lokasi dikonfirmasi, kami segera merekomendasikan profil caregiver yang sesuai agar penempatan bisa dilakukan secepatnya."
+  },
+  {
+    q: "Apakah melayani pendampingan di rumah sakit maupun di rumah?",
+    a: "Ya. Kami melayani pendampingan rawat inap di berbagai rumah sakit di Jabodetabek maupun perawatan homecare di rumah, baik untuk shift 8 jam, 12 jam, maupun 24 jam (live-in)."
+  },
+  {
+    q: "Bagaimana perbedaan layanan Caregiver Harian dan Caregiver Medis?",
+    a: "Caregiver harian berfokus pada pendampingan non-medis seperti membantu makan, mandi, mobilitas, dan menemani lansia. Untuk tindakan medis di rumah (seperti perawatan luka bedah, pemasangan infus/kateter, NGT, atau injeksi nutrisi), layanan ditangani oleh tenaga perawat tersertifikasi sesuai protokol medis."
+  }
+];
+---
+<section id="faq" style="background: var(--background);">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="svc-eyebrow">Pertanyaan Umum</p>
+      <h2 class="section-title">Hal yang Sering Ditanyakan Keluarga</h2>
+      <p class="section-subtitle">Jawaban transparan untuk membantu Anda mengambil keputusan terbaik bagi orang terkasih</p>
+    </div>
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item reveal" open={idx === 0}>
+          <summary class="faq-question">
+            <span>{item.q}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <p class="faq-answer">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

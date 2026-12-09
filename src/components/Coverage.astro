@@ -1,0 +1,44 @@
+---
+const regions = [
+  {
+    name: "Jakarta Timur",
+    hospitals: ["RS Adhiyaksa", "RS Budi Asih", "RS Polri Kramat Jati", "RS Persahabatan", "RS PON"]
+  },
+  {
+    name: "Jakarta Barat",
+    hospitals: ["RS Hermina Daan Mogot", "RS Harapan Kita", "RS Dharmais", "RS Pelni"]
+  },
+  {
+    name: "Jakarta Selatan",
+    hospitals: ["RS Fatmawati", "RS Prikasih", "RS Setia Mitra", "RS Kebayoran", "RSPPN Sudirman", "RS Siloam"]
+  },
+  {
+    name: "Tangerang",
+    hospitals: ["RS Primaya Tangerang", "RS Mayapada", "RS Sari Asih Sangiang", "RS EMC Tangerang", "RS EMC Alam Sutera", "RS Bhakti Asih Ciledug", "RS Sari Asih Ciledug", "RS Hermina Ciputat", "RSUD Tangsel", "RS Mitra Keluarga Bintaro", "RS Bethsaida Serpong", "RS Murni Teguh"]
+  },
+  {
+    name: "Bekasi & Bogor",
+    hospitals: ["RS Hermina Galaxy Bekasi", "RS Primaya Bekasi", "RS Setia Mitra Cibinong", "RSUD Bogor", "RS Marzoeki Mahdi"]
+  }
+];
+---
+<section id="jangkauan" style="background: var(--card);">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Telah Melayani Pasien di Berbagai Rumah Sakit Ternama</h2>
+      <p class="section-subtitle">Caregiver kami sudah berpengalaman dan terlatih untuk menjaga dan mendampingi pasien baik di rumah maupun di RS 24/7.</p>
+    </div>
+    <div class="rs-grid reveal">
+      {regions.map((reg) => (
+        <div class="rs-region">
+          <div class="rs-region-label">{reg.name}</div>
+          <ul class="rs-list">
+            {reg.hospitals.map((hosp) => (
+              <li>{hosp}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
